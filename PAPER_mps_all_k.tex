@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+
+\title{Local approximation of injective matrix product state projectors at every support size}
+\author{Yi Yu \\ New York University}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We approximate the normalized rank-one projector of a qubit or qudit matrix product state by a Hermitian sum with at most $k$ physical sites in each term. For every $1\le k\le n$ the operator-norm error is at most $C\exp(-ck^2/n)$ under a uniform block condition (H) that permits site-dependent tensors and singular end maps. For a fixed primitive tensor the constants are uniform over nonzero open-boundary contractions. For a fixed injective tensor on a ring, the same form follows from the known uniform gaps of its standard parent Hamiltonian on rings and open intervals, together with Theorem 3. Girotti, Garrahan and Gu\c{t}\u{a} already imply all-deviation Hamming-weight tails for a homogeneous primitive tensor. Our estimate controls the projector itself. For bounded-range frustration-free chains of any ground-space dimension with normalized interval gap $\gamma$ we obtain the exponent $b\sqrt\gamma\,k^2/n$, the approximation analogue of the Gosset--Huang correlation length bound. Coherent Ising rings and free paths show that the power of $\gamma$ is sharp; the numerical constants are not.
+\end{abstract}
+
+\section{The question and the uniform hypothesis}
+
+Anshu and Metger \cite[\S{}1.2, Definition 2.2 and Lemma 3.3]{ref1} obtained an operator approximation with Gaussian error for $k\le c_2(\alpha)n^{1-\alpha}$ for each fixed $0<\alpha<1/4$. They asked about arbitrary deviations. Write $\mathcal L_k$ for the linear span of operators supported on at most $k$ tensor factors each, extended by the identity on the others. Supports may be disconnected and the number of summands is unrestricted. Define
+\[
+D_k(P)=\inf_{A=A^\dagger,\ A\in\mathcal L_k}\|P-A\|_{\rm op}.
+\]
+In particular $D_k(P)\le 1/2$ by $A=I/2$, and $D_n(P)=0$ on $n$ sites. We seek estimates uniform over lengths within a specified family.
+
+Girotti, Garrahan and Gu\c{t}\u{a} \cite{ref11} posted their quantum Markov output bound on 28 June 2022, before the Anshu--Metger preprint of 6 September 2022 \cite{ref1}. For a fixed homogeneous primitive tensor, their Hoeffding inequality \cite[Theorem 5, Eq.~(15)]{ref11} already yields Gaussian Hamming-weight tails at every displacement in a common one-site measurement basis, and their extension to time-dependent unravellings of one fixed channel \cite[\S{}5.3]{ref11} covers site-dependent measurement bases as well. Section 8 explains how to include open-boundary postselection and the periodic trace. An operator-norm estimate controls the approximation on every input vector, including off-diagonal matrix blocks in any basis.
+
+\textbf{What is new.} We claim three things. (i) For normal (injective after blocking) MPS the projector satisfies $D_k(P)\le Ce^{-ck^2/n}$ for \emph{every} $1\le k\le n$: for a fixed primitive tensor with constants uniform over all nonzero open-boundary contractions, on rings (Corollary 2), and for the site-dependent class (H). This answers the question of Anshu and Metger, whose Lemma 3.3 covers $k\le c_2(\alpha)n^{1-\alpha}$ \cite[\S{}1.2 and Lemma 3.3]{ref1}. The device is an exact ordered product $P=F_1\cdots F_t$ of interval-projector corrections with a support-weighted truncation, on blocks of about $(n/k)^2$ cells (\S{}3). (ii) For bounded-range frustration-free chains with ground projector of arbitrary rank and normalized interval gap $\gamma$, the exponent is $b\sqrt\gamma\,k^2/n$ with explicit $b$ (Theorem 3). This parallels the $O(1/\sqrt\epsilon)$ correlation length of frustration-free ground states, which Gosset and Huang proved and showed to be tight \cite{ref24}. (iii) A coherent Ising family shows that the power $\sqrt\gamma$ cannot be improved, on rings and on free paths (Theorem 4). We do not claim the Gaussian Hamming-weight tails of a homogeneous primitive tensor, which follow from \cite{ref11}. For Hamming weight and other sums of uniformly bounded one-site scores, the all-deviation tail bound for a fixed primitive transfer channel already follows from \cite{ref11}, including when the measurement bases vary from site to site. Our tail bound also applies to the site-dependent tensor families satisfying (H). On a sufficiently long homogeneous injective ring, the standard parent Hamiltonian has a unique ground state and, after fixed blocking, uniform spectral gaps on the ring and on open intervals \cite{ref3,ref18,ref19}. Theorem 3 therefore already gives the form of Corollary 2 there. Finitely many short rings affect only the prefactor. On an open chain the bulk parent can have a multi-dimensional ground space indexed by the virtual boundaries. Sections 1--4 single out the rank-one projector specified by the boundary vectors and give a direct tensor criterion for inhomogeneous families.
+
+On $N\ge2$ cells, set $V_i=\mathbb C^{D_i}$, $D_0=D_N=1$. A tensor is a map $\Gamma_i:V_{i-1}\otimes V_i\to\mathcal H_i$. Block maps $\Gamma_{s,e}$ contract successive pairs of virtual legs with $\omega_i=\sum_a |a\rangle\otimes|a\rangle$. Absorb any open-boundary vectors into the end cells. Require $\psi=\Gamma_{1,N}(1)\ne0$, and set $P=|\psi\rangle\langle\psi|/\|\psi\|^2$. For $s<e$, $Q_{s,e}$ projects onto the block range, with implicit exterior identities. Our singleton convention is $Q_{s,s}=I$, including when the singleton map has proper range.
+
+For a run $V=[u,v]$, define $\kappa(V)=\inf_{X,Y}\operatorname{cond}(\Gamma_{u,v}(X\otimes Y))$ over invertible maps on the two boundary legs. The condition number is the ratio of extreme singular values, infinite for a noninjective map. The gauges may be chosen separately for each run.
+
+\textbf{Uniform block hypothesis (H).} There are common numbers $0\le\epsilon<1/\sqrt2$, $0<\rho<1$ such that all interior cells are injective and, for every length and every interior run,
+\[
+\tfrac32\big(\kappa([u,v])-1\big)\le\epsilon\rho^{v-u},\qquad 1<u\le v<N.
+\]
+The end maps can be singular. When starting from physical qubits we also require a common blocking width $w_{\rm B}$ independent of $n$.
+
+\textbf{Theorem 1 (cell estimate).} Under (H), $D_k(P)\le B_F\exp(-ck^2/N)$ for all integers $1\le k\le N$, where locality counts cells. Choose any $0<\theta<1$ and $\nu>0$. The following constants suffice:
+\[
+\begin{aligned}
+\delta&=(1-\sqrt2\,\epsilon)^2,& s_*&=\sqrt{\delta/2},& y&=e^{-2\nu(1-\theta)},\\
+B_0&=(1+e^{2\theta(\nu+s_*)})(1+y)/(1-y),\\
+B_F&=B_0^2+\epsilon\sqrt\rho/(1-\sqrt\rho),& L_F&=\log B_F,\\
+b_0&=\max\{1,\lceil32\theta^2\delta/(\log\rho)^2\rceil\},\\
+c&=\min\{\theta^2\delta/(16\sqrt2 L_F),\;(\theta/2)\sqrt{\delta/(2b_0)}\}.
+\end{aligned}
+\]
+\textbf{Physical conclusion.} For qubits blocked in width $w_{\rm B}$ with a possible enlarged final cell, the estimate is $D_k(P)\le B_F\exp[-ck^2/(4w_{\rm B}n)]$. Every fixed primitive tensor admits such a blocking. Periodic closures admit their own constants (\S{}4). A unit prefactor is possible throughout: for any bound $\min\{1/2,Ce^{-a x}\}$ with $C\ge1$, take $a'=a\log 2/\log(2C)$ and split at $x=\log(2C)/a$ to obtain $e^{-a'x}$.
+
+\textbf{Relation to Theorem 3.} Theorem 1 also follows from \S{}2 and the path form of Theorem 3, with constants that do not depend on $\rho$ but are much smaller in typical cases such as \S{}5. Indeed \S{}2 shows that the nearest-neighbor positive contractions $g_i=I-Q_{i,i+1}$ on the cells have common kernel spanned by $\psi$ and interval gap at least $\delta$. The direct tensor route adds two things. Condition (H) is an explicit check on condition numbers of block maps, which applies to inhomogeneous chains with singular end maps and singles out the rank-one projector fixed by the boundary vectors, without first constructing a gapped parent. It also yields explicit constants, certified in \S{}5 for a concrete tensor.
+
+\textbf{Qudits.} The cell spaces $\mathcal H_i$ are arbitrary finite-dimensional spaces, \S{}4 uses only the bond dimension and the transfer map, and Theorem 3 counts sites. All statements therefore hold verbatim for sites of any fixed local dimension, with ``qubits'' read as ``sites''. Only the examples of \S\S{}5 and 7 are qubit chains.
+
+\textbf{Why uniformity matters.} At length $n\ge2$, take $A^s=|s\rangle\langle t_s|$ with rows $(1,1/n),(1/n,1)$. The two-site products span all two-by-two matrices because the rows are independent and their entries are nonzero. Use a left boundary with both entries one and a right boundary satisfying $\langle t_s|r\rangle=1$ for both $s$. The open amplitudes are $n^{-v}$, where $v$ counts spin changes. Their squared norm is $2(1+n^{-2})^{n-1}$. The normalized projector entry between the two constant words tends to $1/2$; every $(n-1)$-local sum vanishes in this entry. Uniform constants for all length-dependent injective tensors would contradict this limit.
+
+\section{Block ranges, overlaps and an interval gap}
+
+\textbf{Intersection.} On any interval the common good space of the edge projectors $Q_{i,i+1}$ is $\operatorname{ran}Q_{s,e}$. The two-cell case is the definition. To extend an interval across an interior cell $i$, let $U$ and $W$ be the nonempty left and right blocks (for induction $W$ is a singleton), and use $\Gamma_U(a,b)$ for the image of a virtual basis pair. Define
+\[
+X_L=\operatorname{span}_a\sum_b\Gamma_U(a,b)\otimes|b\rangle,\qquad
+X_R=\operatorname{span}_d\sum_c |c\rangle\otimes\Gamma_W(c,d).
+\]
+Write $K_L=\mathcal H_U\otimes V_{i-1}$ and $K_R=V_i\otimes\mathcal H_W$. Before applying $I\otimes\Gamma_i\otimes I$, the two extended block spaces are $X_L\otimes K_R$ and $K_L\otimes X_R$. Their intersection is $X_L\otimes X_R$, as follows by projecting separately onto the two factors. Injectivity at $i$ supplies a left inverse, so the intersection of their images is the image of their intersection. Contraction identifies this with the full block range. Induction proves the claim and hence nesting under interval inclusion.
+
+\textbf{Merge estimate.} For successive nonempty blocks $U,V,W$, with $V$ an interior run of $m$ cells,
+\[
+\|Q_{UV}Q_{VW}-Q_{UVW}\|\le\tfrac32(\kappa(V)-1)\le\epsilon\rho^{m-1}.
+\]
+Indeed, given $\kappa'>\kappa(V)$ choose gauges realizing condition number at most $\kappa'$. A gauge on one leg has the compensating inverse transpose on its partner since $(X\otimes X^{-{\mathsf T}})\omega=\omega$. Such changes preserve all relevant ranges, including those whose external input basis changes. Rescale and write the polar decomposition of the gauged map as $JT$ with $J$ isometric and $\|T-I\|\le\tau=(\kappa'-1)/(\kappa'+1)$.
+
+Use the preceding two virtual spaces with the two outside legs of $V$ in place of those of $i$. After removing the common isometry, the extended ranges are the images of $X_L\otimes K_R$, $K_L\otimes X_R$, and $X_L\otimes X_R$ under $S=I\otimes T\otimes I$. With $T=I$ the first two projections commute and their product is the third. Embedding with $J$ preserves this identity since all three vanish on the unused part of the overlap cell space. For any subspace $X$, unit vectors in $X$ have distance at most $\tau$ to $SX$, while unit vectors $Sx$ have distance at most $\tau\|x\|\le\tau/(1-\tau)$ to $X$. The norm of a difference of orthogonal projections is the maximum of these two directed distances (square the difference in the decomposition $X\oplus X^\perp$). Telescoping the two factors and the full projection costs at most $3\tau/(1-\tau)=3(\kappa'-1)/2$. Take the infimum limit.
+
+Angle distortion of subspaces under a change of inner product is the subject of the generalized Wielandt inequality \cite{ref2}; the elementary estimate above is all we use. The martingale gap method and the use of approximate factorization to obtain a gap have precedents \cite{ref3,ref4}.
+
+\textbf{Gap on every edge interval.} Set $g_i=I-Q_{i,i+1}$ and $H_J=\sum_{i\in J}g_i$ for consecutive edge labels $J=[s,e-1]$. Write $Q_J=Q_{s,e}$ when the subscript is an edge set. Intersection identifies its range with $\ker H_J$. We show that positive eigenvalues are at least $\delta$. Put $G_i=Q_{s,i}$, $M_i=G_i-G_{i+1}$ and $M_{s-1}=0$. The differences are orthogonal projections summing to $I-Q_J$. For $\xi\perp\ker H_J$, fix $Q=Q_{i,i+1}$. In $\langle M_i\xi,Q\sum_j M_j\xi\rangle$ all terms with $j\ge i+1$ vanish by nesting and orthogonality, and those with $j\le i-2$ vanish because $Q$ commutes with $M_j$. The adjoint merge bound gives $\|QM_i\|\le\epsilon$ from $QM_i=QG_i-G_{i+1}$, zero at the first edge. Since $M_i^2=M_i$, specifically $\|QM_i\xi\|\le\epsilon\|M_i\xi\|$. Splitting $I=g_i+Q$ gives
+\[
+\|M_i\xi\|\le\|g_i\xi\|+\epsilon\big(\|M_{i-1}\xi\|^2+\|M_i\xi\|^2\big)^{1/2}.
+\]
+Take the Euclidean norm in $i$ and use the triangle inequality. Each difference occurs at most twice, so $(1-\sqrt2\,\epsilon)\|\xi\|\le\langle\xi,H_J\xi\rangle^{1/2}$. This includes $\epsilon=0$ and derives the coarse gap directly from (H).
+
+\section{An exact product and its support cutoff}
+
+This step uses only interval kernel projectors for nearest-neighbor positive contractions, a positive interval gap $\delta\le1$, and exponential decay of the merge defect. This observation will also supply the fixed-gap estimate used in \S{}6.
+
+\textbf{Weighted cost.} Assign each piece $X_v\in\mathcal L_{\ell_v}$ in a decomposition the index $\ell_v$ and sum $e^{\mu\ell_v}\|X_v\|$ over pieces. A piece can itself be a local sum. The product of an $a$-local sum and a $b$-local sum lies in $\mathcal L_{a+b}$ by taking support unions. Hence costs multiply as upper bounds, and discarding all pieces indexed above $k$ costs at most $e^{-\mu k}$ times the original cost in operator norm.
+
+\textbf{Short intervals.} Fix an integer $b\ge b_0$, put $\sigma=\sqrt{\delta/(2b)}$, $u=\lceil\nu/\sigma\rceil$, $\mu=\theta\sigma$, and take an interval $J$ of $m\le2b$ edges. With $U_b=2b$, define
+\[
+x(z)=(U_b+\delta-2z)/(U_b-\delta),\qquad
+C_d=T_d(x(H_J))/T_d(x(0)).
+\]
+Here $T_d(\cos t)=\cos(dt)$ and $T_d(\cosh t)=\cosh(dt)$. The map sends the positive spectrum into $[-1,1]$. Writing $x(0)=\cosh\phi$, we have $\phi=2\operatorname{artanh}\sigma\ge2\sigma$. Thus $\|C_d-Q_J\|\le a_d=1/T_d(x(0))\le2e^{-2d\sigma}$. A product of $d$ two-cell operators uses at most $2d$ cells per term, so $C_d\in\mathcal L_{2d}$.
+
+For $h=\lceil(m+1)/(2u)\rceil$, telescope $Q_J$ into $I$, the differences $C_{ju}-C_{(j-1)u}$ for $1\le j<h$, and $Q_J-C_{(h-1)u}$. Assign indices $0$, $2ju$ and $m+1\le2hu$, respectively. The first difference has norm at most $1+a_u$, later differences at most $a_{ju}+a_{(j-1)u}$, and the last term at most $a_{(h-1)u}$ (at most one when $h=1$). Put $v=u\sigma$, $z=e^{-2v(1-\theta)}$. Summing the two geometric series gives cost at most
+\[
+1+e^{2\theta v}+2\sum_{j\ge1}z^j+2e^{2\theta v}\sum_{j\ge1}z^j
+=(1+e^{2\theta v})(1+z)/(1-z)\le B_0,
+\]
+since $\nu\le v<\nu+s_*$. Negating the nonidentity pieces gives a decomposition of $I-Q_J$ of cost at most $B_0-1$.
+
+\textbf{Ordered prefixes.} Partition the $N-1$ edges into $t=\lceil(N-1)/b\rceil$ blocks, all of length $b$ except possibly the last. Write $Q_{s:i}$ for the kernel projector of the union of edge blocks $s,\ldots,i$. Define
+\[
+\mathcal R_{s,i}=Q_{s:i}-Q_{s:i-1}Q_{s+1:i},\qquad
+F_i=Q_{i:i}+\sum_{s<i}\mathcal R_{s,i}.
+\]
+For $i>1$, nesting gives $R Q_{s:i-1}=R$ with $R=Q_{1:i-1}$. Thus $R \mathcal R_{s,i}=R(Q_{s:i}-Q_{s+1:i})$. The sum telescopes to $RF_i=Q_{1:i}$ and $F_1=Q_{1:1}$, proving $P=F_1\cdots F_t$ in this order.
+
+Separate $s=i-1$ to obtain $F_i=Q_{i-1:i}+(I-Q_{i-1:i-1})Q_{i:i}+\sum_{s\le i-2}\mathcal R_{s,i}$. The first two pieces together have cost at most $B_0+(B_0-1)B_0=B_0^2$. For each remaining defect set $j=i-s-1\ge1$. Its overlap comprises $jb$ full edges and $jb+1$ interior cells, even when the last block is short. Its norm is at most $\epsilon\rho^{jb}$ and its support index is at most $(j+2)b+1\le4jb$. The choice of $b_0$ gives $8\mu\le|\log\rho|$. Each $j$ occurs at most once, so the long terms cost at most $\epsilon\sum_{j\ge1}\rho^{jb/2}\le\epsilon\sqrt\rho/(1-\sqrt\rho)$. The product therefore costs at most $B_F^t$, including the single-factor case.
+
+\textbf{Optimization.} Set $b_1=32L_F^2N^2/(\theta^2\delta k^2)$, $b=\max\{b_0,\lceil b_1\rceil\}$. Since $B_F>4$, $b_1\ge32$. Truncation gives error at most $\exp(tL_F-\mu k)$. For $b\le N-1$, $t\le2N/b$ and $2NL_F/b\le\mu k/2$. For $b\ge N$ there is one factor. Either way the error is at most $B_Fe^{-\mu k/2}$. If $b=\lceil b_1\rceil\le2b_1$, then $\mu k/2\ge\theta^2\delta k^2/(16\sqrt2 L_FN)$. Otherwise $b=b_0$ and $k\ge k^2/N$ gives the other branch of $c$. Taking the Hermitian part preserves locality and contracts the error to $P$. This proves Theorem 1.
+
+\section{Physical qubits, primitive transfers and periodic boundaries}
+
+\textbf{Counting qubits.} For $n\ge w_{\rm B}$ take $N=\lfloor n/w_{\rm B}\rfloor$ full cells and append the residual sites to the last cell. Its width is at most $2w_{\rm B}-1$. If $N\le1$ (including $n<w_{\rm B}$) or $k<4w_{\rm B}$, then $ck^2/(4w_{\rm B}n)\le1$ using $c<1$ and $k\le n$, so the asserted bound is trivial. Otherwise take $d=\lfloor k/w_{\rm B}\rfloor-1\ge k/(2w_{\rm B})$. Any $d$ cells contain at most $dw_{\rm B}+w_{\rm B}-1\le k$ qubits. Since $N\le n/w_{\rm B}$, $d^2/N\ge k^2/(4w_{\rm B}n)$, proving the physical conclusion.
+
+\textbf{A fixed primitive tensor implies (H).} For matrices $A^x$ of bond dimension $D$, write $T(X)=\sum_x A^x X A^{x\dagger}$. Primitivity means some power sends every nonzero positive semidefinite input to a positive definite output. The relation between primitivity, eventual span of the matrix algebra by fixed-length products, and injectivity after blocking is the quantum Wielandt theorem \cite{ref20}. Here we also need a condition-number estimate on every long block. By finite-dimensional Perron--Frobenius theory for primitive positive maps \cite{ref5}, rescaling and a similarity gauge give $T(I)=I$, $T^*(\Lambda)=\Lambda>0$ with $\operatorname{tr}\Lambda=1$, and $T^\infty(X)=\operatorname{tr}(\Lambda X)I$. The other eigenvalues have modulus strictly smaller than one. Fix a basis diagonalizing $\Lambda$. For a word $x$ let $A_x$ denote its ordered product; set $\Gamma_\ell(a,b)=\sum_{|x|=\ell}(A_x)_{ab}|x\rangle$. The Gram entry with indices $(a,b),(c,d)$ is $[T^\ell(|d\rangle\langle b|)]_{ca}$. Its limit is $\delta_{ca}\Lambda_{bd}$.
+
+Let $g(\ell)$ be the operator norm of the Gram matrix whitened on both sides by $I\otimes\Lambda^{-1/2}$, minus the identity inside the norm. For the induced operator-to-operator norm on maps,
+\[
+g(\ell)\le D^{3/2}\lambda_{\min}(\Lambda)^{-1}\|T^\ell-T^\infty\|_{\infty\to\infty}.
+\]
+Indeed each of $D^2$ images of matrix units has Frobenius norm at most $\sqrt D$ times the map norm. Reshuffling preserves the sum of squares, and whitening gives the displayed factor. For $g<1$ the whitened singular values lie between $\sqrt{1-g}$ and $\sqrt{1+g}$, so $\kappa-1\le\sqrt{(1+g)/(1-g)}-1\le g/(1-g)$.
+
+Here is a finite choice of transfer constants. Put $S=T-T^\infty$. Since $T^\infty$ is a projection commuting with $T$ and $TT^\infty=T^\infty$, we have $S^\ell=T^\ell-T^\infty$ for $\ell\ge1$. All eigenvalues of $S$ have modulus less than one. The Jordan power formula (each block contributes a polynomial times a decaying exponential, or is nilpotent) implies $\|S^\ell\|_{\infty\to\infty}\to0$. Choose an integer $L\ge1$ and $0<\beta<1$ with $\|S^L\|_{\infty\to\infty}\le\beta$, and set
+\[
+r=\beta^{1/L},\qquad
+M=\frac{D^{3/2}}{\lambda_{\min}(\Lambda)}
+\max_{0\le j<L}r^{-j}\|S^j\|_{\infty\to\infty}.
+\]
+Here $S^0$ is the identity map. Writing $\ell=tL+j$ and using submultiplicativity gives $g(\ell)\le Mr^\ell$, including for nondiagonalizable transfers. Choose an integer $w_{\rm B}$ with $a=Mr^{w_{\rm B}}<2/(2+3\sqrt2)$. Then $\epsilon=3a/[2(1-a)]<1/\sqrt2$. With $\rho=r^{w_{\rm B}}$, $g(mw_{\rm B})\le a\rho^{m-1}$, which gives (H) for every run simultaneously. Boundary vectors affect only the two end cells. All estimates hold whenever their contraction is nonzero. The exponent delivered by this blocking is $c/(4w_{\rm B})$; selecting $w_{\rm B}$ uses the convergence prefactor and the stationary state as well as the spectral radius.
+
+\textbf{Corollary 2 (rings).} Assume that the periodic trace contraction $\psi_{\rm per}$ is nonzero, and set $P_{\rm per}=|\psi_{\rm per}\rangle\langle\psi_{\rm per}|/\|\psi_{\rm per}\|^2$. Enlarge the basic width $w_{\rm B}$ to $W=Rw_{\rm B}$ here with a positive integer $R$ (a grouping count). If an arm satisfies (H) on the actual interior runs, the new arm parameters are $\eta=\epsilon\rho^{R-1}$ and $\rho_*=\rho^R$. Choose $R$ so large that $\epsilon_f=2\eta+(2/3)\eta^2<1/\sqrt2$. Pair runs on opposite arms in reverse spatial order. Up to physical and virtual leg permutations the interior folded map is the tensor product of the two arm maps. Reversal swaps the virtual legs; product gauges are admissible, so $\kappa_f\le\kappa_1\kappa_2$. Multiplying $1+(2/3)\eta\rho_*^{m-1}$ for the two arms gives (H) with $(\epsilon_f,\rho_*)$. Any uncontrolled end maps must be at the turns. For a fixed primitive tensor the arm bounds follow from the preceding paragraph at every location.
+
+More explicitly, for $M_f=\lfloor n/(2W)\rfloor\ge2$, lay out $M_f$ successive width-$W$ pieces on one arm and $M_f$ on the returning arm. Put all $n-2WM_f$ leftover spins at one turn and include them with its paired end cell. This represents the trace contraction exactly as an open chain; for an odd ring the unpaired site is at the turn. Regular folded cells have $2W$ qubits and the exceptional end has at most $4W-1$. The physical counting argument, now at width $2W$, yields
+\[
+D_k(P_{\rm per})\le B_{F,f}\exp[-c_f k^2/(8Wn)].
+\]
+Here $B_{F,f},c_f$ are Theorem 1's formulas evaluated at $(\epsilon_f,\rho_*)$. Short rings use $I/2$ as above. For an inhomogeneous ring this corollary requires the stated arm bounds for the chosen cuts, uniformly over lengths.
+
+\section{A certified open-chain example}
+
+Take $A^x=|x\rangle\langle v_x|$ for $x\in\{0,1\}$ with real rows $v_0=(4,3)/5$ and $v_1=(-3,4)/5$. They are orthonormal, so $T(I)=I$ and $T^*(I/2)=I/2$. For a word $x_1\cdots x_\ell$, multiplication gives $A_x=|x_1\rangle\big(\prod_{i<\ell}v_{x_i}(x_{i+1})\big)\langle v_{x_\ell}|$. On taking the Gram matrix, the squared intermediate factors are transitions of
+\[
+K=\frac1{25}\begin{pmatrix}16&9\\9&16\end{pmatrix},\qquad
+(K^j)_{as}=\tfrac12\big(1+(-1)^{a+s}(7/25)^j\big).
+\]
+The power formula follows by diagonalizing on $(1,1)$ and $(1,-1)$. Consequently the Gram entry $(ab,cd)$ equals $\delta_{ac}\sum_s(K^{\ell-1})_{as}v_s(b)v_s(d)$. Whitening with $\Lambda=I/2$ multiplies this matrix by two. For each fixed $a$ its eigenvectors are $v_0,v_1$, with eigenvalues $1\pm(7/25)^{\ell-1}$. This proves for \textbf{every} $\ell\ge1$ the identity
+\[
+g(\ell)=\big\|2\Gamma_\ell^\dagger\Gamma_\ell-I\big\|=(7/25)^{\ell-1}.
+\]
+In particular all blocks of length at least two are injective. For $w_{\rm B}=3$ set $a=(7/25)^2$, $\rho=(7/25)^3$, $\epsilon=3a/[2(1-a)]$. Then $g(mw_{\rm B})=a\rho^{m-1}$ and \S{}4 gives (H). Substituting $\theta=9/10$, $\nu=3/5$ into Theorem 1 gives the certified inequalities $24379.04089<B_F<24379.04090$ and $0.00019834653<c/(4w_{\rm B})<0.00019834654$. Thus for every nonzero open boundary contraction and $1\le k\le n$,
+\[
+D_k(P_n)\le 24380\,\exp\big[-k^2/(5042\,n)\big].
+\]
+The ancillary file \texttt{anc/paper\_certificate.py} (requires \texttt{python-flint}) evaluates both branches of $c$, including the ceiling in $b_0$, with 256-bit Arb enclosures and checks $B_F<24380$ and $c/(4w_{\rm B})>1/5042$. Its rational enumeration verifies the Gram entries for $\ell=2,\ldots,10$. The path sum above proves the identity for every length. Its 39 scalar evaluations cover 37 distinct pairs of cell count and cutoff, sampling the inequalities of \S{}3. The uniform cutoff follows from the proof in \S{}3. At $n=10^6$, $k=500000$, the displayed right side is below $7.14\times10^{-18}$, as checked by an exact rational comparison in the ancillary file \texttt{anc/check\_paper.py}, which also verifies the free-path identities of \S{}7 exactly for $3\le n\le9$. The displayed estimate improves on $I/2$ precisely when $k^2/n>5042\log(48760)\approx54426.70$, or $k>233.30\sqrt n$ to the indicated precision. The constants have not been optimized.
+
+\section{Dependence on the frustration-free local gap}
+
+\textbf{Theorem 3.} Consider a frustration-free open chain or ring of $n$ sites with positive local terms, common ground energy zero, each term supported within $r$ consecutive sites (cyclically on a ring), each term of norm at most $h_{\max}$, and at most $m_0$ terms meeting each site. Let $P$ be the orthogonal projector onto the common kernel, of arbitrary rank. Suppose each Hamiltonian induced on a contiguous interval or arc, including the full system, has positive spectrum in $[\Delta,\infty)$. An induced Hamiltonian includes precisely the terms whose supports lie inside the interval or arc. An empty positive spectrum imposes no condition. Put
+\[
+J=\max\{1,\;4(2r-1)\,m_0\,h_{\max}\},\qquad \gamma=\min\{1,\Delta/J\}.
+\]
+There are $B,b>0$ depending only on $r$ such that
+\[
+D_k(P)\le B\exp(-b\sqrt\gamma\,k^2/n),\qquad 1\le k\le n.
+\]
+The proof also applies directly to a path of bounded-width layers with normalized nearest-neighbor positive contractions and an interval gap $\gamma$. A unique ground state gives the rank-one conclusion.
+
+\textbf{Reduction to a path.} Partition into consecutive cells of width equal to the interaction range (in sites), absorbing the remainder into the last full cell. Each term lies in one cell or two neighboring cells. Use the cells as layers on a path. On a ring, group cells by their graph distance from a chosen cell, pairing the two arms. An edge between the two final cells of an odd cycle lies within the last layer. Let $w$ be the maximum number of sites in a layer. A cell has at most $2r-1$ sites, including the enlarged end cell, and a folded layer has at most two cells. Thus $w\le2r-1$ on a path and $w\le2(2r-1)$ on a ring. For every two successive layers form a slot containing all original terms supported on their union. In a consecutive run of slots each term induced on its layer union occurs once or twice. Indeed, two occupied layers must be neighbors and a single occupied layer belongs to at least one of the slots. The unfolded union is an interval, the full ring, or two arcs separated on each side by at least one omitted cell. In the last case no term bridges the arcs, and the positive gap of the tensor sum is at least $\Delta$. The run sum lies between the induced Hamiltonian and twice that Hamiltonian in positive order. It has the same kernel and inherits its lower gap. A slot has at most $2w\le4(2r-1)$ sites, and each of its terms meets at least one of them, so its term norms sum to at most $4(2r-1)m_0h_{\max}\le J$. After division by $J$ every slot is a positive contraction and every run has gap at least $\gamma$. A system with only one layer has bounded size and is covered by increasing $B$.
+
+\textbf{An interval merge estimate.} Write $Q_{AB},Q_{BC},Q_{ABC}$ for the kernel projectors of the grouped edges internal to overlapping layer intervals $AB,BC$ and their union. Here $A,B,C$ are successive nonempty layer sets, and $l=|B|$. We prove
+\[
+\|Q_{AB}Q_{BC}-Q_{ABC}\|
+ \le K_0 e^{-a_0 l\sqrt\gamma},\qquad
+ a_0=2/(3\sqrt5),\qquad K_0=2e^{2/\sqrt5}.
+\]
+This is the two-layer projection and polynomial argument behind local gap amplification \cite{ref6,ref7}; the operator $\Pi_{\rm o}\Pi_{\rm e}$ is the detectability-lemma operator of Aharonov, Arad, Landau and Vazirani \cite{ref25}. Restrict all operators to $ABC$ and put $Q=Q_{ABC}$. For each grouped edge term $h_i$, let $p_i$ project onto its kernel and $r_i=I-p_i$. We have $r_i\ge h_i$, so $\sum_i r_i\ge\gamma(I-Q)$. Let $\Pi_{\rm e}$ and $\Pi_{\rm o}$ be the products of the $p_i$ over even and odd edge labels. Each is an orthogonal projection. For $\xi\perp\operatorname{ran}Q$, set $\eta=\Pi_{\rm o}\Pi_{\rm e}\xi$. This vector remains orthogonal to the kernel. Apply the odd projections successively after $\Pi_{\rm e}$, and write $u_j$ for the norm removed by the $j$th odd projection. Pythagoras gives $\sum_j u_j^2=\|\Pi_{\rm e}\xi\|^2-\|\eta\|^2$. For an even edge $i$, its violation $\|r_i z\|$ starts at zero. A disjoint odd projection cannot increase it, while an adjacent projection increases it by at most $u_j$, by the triangle inequality. At most two odd edges meet $i$, and each is counted for at most two even edges. All odd violations vanish at the end. Thus
+\[
+\gamma\|\eta\|^2\le\sum_i\|r_i\eta\|^2
+ \le4\sum_j u_j^2\le4(\|\xi\|^2-\|\eta\|^2).
+\]
+The positive contraction $K_{\rm f}=(\Pi_{\rm o}\Pi_{\rm e})^\dagger(\Pi_{\rm o}\Pi_{\rm e})=\Pi_{\rm e}\Pi_{\rm o}\Pi_{\rm e}$ equals the identity on the kernel and has remaining spectrum in $[0,t]$ with $t=4/(4+\gamma)$. For integer $d\ge0$ the polynomial
+\[
+p_d(x)=T_d(2x/t-1)/T_d(2/t-1)
+\]
+has $p_d(1)=1$ and $\|p_d(K_{\rm f})-Q\|\le2\exp(-2d\sqrt{\gamma/5})$. Indeed $\operatorname{arcosh}(2/t-1)=2\operatorname{artanh}\sqrt{1-t}\ge2\sqrt{\gamma/5}$.
+
+To pass from this spectral filter to a spatial overlap, take $d=\lfloor l/3\rfloor$. For $j\le d$, apply the at most $3j$ layers of $K_{\rm f}^j$ to a vector in $\operatorname{ran}Q_{BC}$. Initially mark just the layers of $A$. In each projection layer retain the gates meeting the marked region and enlarge that region by their supports. A discarded gate is inside $BC$, fixes the initial vector, and commutes with all previously retained gates as well as all gates of its own layer. Thus the retained product acts identically on the vector. The marked region expands by at most one layer to the right per projection layer. It stays inside $AB$ since $3j\le l$. Each retained gate fixes $\operatorname{ran}Q_{AB}$ on the left, proving $Q_{AB}K_{\rm f}^jQ_{BC}=Q_{AB}Q_{BC}$. By linearity and $p_d(1)=1$ the same holds for $p_d(K_{\rm f})$. Subtract $Q=Q_{AB}QQ_{BC}$ and use $d\ge l/3-1$ to obtain the claimed estimate.
+
+\textbf{Amplification on every coarse interval.} Choose
+\[
+\ell_{\rm c}=\left\lceil \log(4K_0)/(a_0\sqrt\gamma)\right\rceil .
+\]
+If there are at least $2\ell_{\rm c}$ layers, form chunks of $\ell_{\rm c}$ layers and absorb the remainder into the last. Each chunk has between $\ell_{\rm c}$ and $2\ell_{\rm c}-1$ layers. On each neighboring chunk pair let $G_i$ be the kernel projector of all grouped edges internal to their union, including the crossing edge. Put $H_i=I-G_i$. For every consecutive run of coarse edges, the common kernel is exactly the kernel of all original grouped edges internal to that chunk union. This follows because all such edges are covered and all terms are positive. In particular the full ground projector remains $P$.
+
+On neighboring pairs let $R$ be the projector onto the common kernel of $H_i,H_{i+1}$. Their overlap is a whole chunk, so $\|G_iG_{i+1}-R\|\le1/4$. It follows that
+\[
+H_iH_{i+1}+H_{i+1}H_i\ge-\tfrac14(H_i+H_{i+1}).
+\]
+For clarity, diagonalize $G_iG_{i+1}G_i$ on $\operatorname{ran}G_i$. For a unit eigenvector $u$ of eigenvalue $s^2\in(0,1)$, the vector $(G_{i+1}u-s^2u)/(s\sqrt{1-s^2})$ completes an invariant orthonormal pair. Distinct chosen eigenvectors yield orthogonal planes. On each plane the good lines have overlap $s\le1/4$, as do their orthogonal lines. The sum $S$ of their two bad projections has eigenvalues $1\pm s$, hence $S^2\ge(1-s)S$. The remaining subspaces commute (eigenvalues zero and one, or vectors orthogonal to all these planes and to $\operatorname{ran}G_i$), where the anticommutator is positive. This proves the inequality. Non-neighboring $H_i$ commute. Squaring $T=\sum_{i\in I}H_i$ on any coarse edge interval gives $T^2\ge(1-2/4)T$, because every edge has at most two neighbors. All coarse interval gaps are therefore at least $1/2$.
+
+\textbf{Fixed-gap cutoff and physical support.} For an overlap of $h\ge1$ whole chunks, the same interval merge estimate in the original layers gives defect at most
+\[
+K_0 e^{-a_0 h\ell_{\rm c}\sqrt\gamma}\le (1/4)(1/4)^{h-1}.
+\]
+Thus \S{}3 applies with $\delta=1/2$, $\epsilon=\rho=1/4$ and, for instance, $\theta=\nu=1/2$. Specifically its short-interval filters use only the upper bound one on an edge norm and the interval gap $\delta$. Its prefix product uses precisely the nested kernel projectors just identified. Its long defects use the displayed overlap bound. The truncation and optimization then give $B_*\exp(-c_*d^2/m)$ at locality $d$ on $m$ chunks, with the absolute constants from \S{}1 at these specified inputs (using $\delta=1/2$ in the formulas). No chunk dimension occurs.
+
+Every chunk contains at most $2w\ell_{\rm c}$ sites and $m\le n/\ell_{\rm c}$. For $k\ge2w\ell_{\rm c}$ take $d=\lfloor k/(2w\ell_{\rm c})\rfloor\ge k/(4w\ell_{\rm c})$, using $P$ itself if $d\ge m$. The resulting sum belongs to $\mathcal L_k$ and $d^2/m\ge k^2/(16w^2\ell_{\rm c}n)$. Since $\ell_{\rm c}\le C_0/\sqrt\gamma$ for $C_0=1+\log(4K_0)/a_0$, this proves the stated exponent. If there are fewer than $2\ell_{\rm c}$ layers then $n\le2w\ell_{\rm c}$; if $k<2w\ell_{\rm c}$ then $k^2/n\le k<2w\ell_{\rm c}$. In either case $\sqrt\gamma\,k^2/n\le2w C_0$, so $I/2$ suffices after increasing $B$. Explicitly, take $b=c_*/(16w^2C_0)$ and $B=\max\{B_*,\tfrac12\exp(2bwC_0)\}$. At the chosen inputs $c_*\approx0.00101525$, $B_*\approx230.734$ and $C_0\approx10.9747$, giving $b\approx5.782\times10^{-6}/w^2$; the ancillary file \texttt{anc/theorem3\_constants.py} encloses these values with 256-bit Arb balls. The exact expressions specify the bound. At $k=n$ the error is exactly zero.
+
+
+\section{The coherent Ising lower bound and the sharp gap power}
+
+\textbf{Theorem 4.} For every $0<q\le1/2$ there is a homogeneous bond-dimension-two qubit MPS on rings of every length $n\ge3$, with a three-site frustration-free projector parent. The smallest positive gap over its term subsets is $g=2q^2/(1+q^2)$. Its rank-one projector satisfies
+\[
+D_k(P)\ge \tfrac18 e^{-128}\exp(-512q k^2/n),\qquad 1\le k<n.
+\]
+Thus the power $\sqrt{\gamma}$ in Theorem 3 is optimal up to geometry constants. For the corresponding free paths of length $n\ge3$, the distance lower bound holds with half this prefactor. For fixed $q$ the full open-chain gap tends to $g$ as $n\to\infty$, and it lies in $[g,4g]$ for $n\ge2/q$. The lower bound matches the gap power and the $k^2/n$ dependence. Throughout, ``sharp'' and ``optimal'' refer to the power of $\gamma$, not to constants: the exponent coefficient $512q$ here and $b\sqrt\gamma$ with $b\approx5.8\times10^{-6}/w^2$ in Theorem 3 differ by many orders of magnitude. The analogous statement for correlation length, $\xi=O(1/\sqrt\epsilon)$ with a matching example, is due to Gosset and Huang \cite{ref24}. The endpoint $k=n$ is excluded because $P\in\mathcal L_n$.
+
+On a cycle of $n\ge3$ spins $s_i=\pm1$ fix $0<q\le1/2$, and give configuration $s$ probability $\pi(s)=q^{v(s)}/Z$, with $v$ the number of disagreeing edges. Set $\psi(s)=\sqrt{\pi(s)}$. With $t_{ss}=1,\ t_{s,-s}=\sqrt q$, the matrices $A^s=|s\rangle\langle t_s|$ (row $t_s=(t_{s,+},t_{s,-})$) have cyclic product trace $q^{v/2}$. The four two-site products $t_{su}|s\rangle\langle t_u|$ span all two-by-two matrices: the two rows are independent and all entries nonzero. This is a homogeneous injective MPS after blocking two sites, for the same fixed $q$ at every length.
+
+Let $E_i$ be conditional expectation over spin $i$ given the others, acting on functions in $L^2(\pi)$. The unitary $Uf(s)=\sqrt{\pi(s)}f(s)$ gives physical orthogonal projector terms $h_i=U(1-E_i)U^{-1}$. At fixed neighboring spins the good central line has entries equal to the square roots of its two conditional probabilities, so $h_i$ acts only on the triple around $i$. Constants are precisely the functions fixed by all $E_i$, since every one-spin change has positive conditional probability. Thus $\sum_i h_i$ is a unit-strength frustration-free parent with unique ground state $\psi$. The construction has its origin in the Rokhsar--Kivelson dimer Hamiltonian \cite{ref21}. Castelnovo, Chamon, Mudry and Pujol developed the stochastic-matrix-form correspondence \cite{ref22}, and Verstraete, Wolf, P\'{e}rez-Garc\'{\i}a and Cirac related coherent classical Gibbs states to tensor networks and local parents \cite{ref23}. Wild et al. use the correspondence for quantum sampling, including the Ising chain \cite{ref8}.
+
+\textbf{Exact all-subset gap on a ring.} Put $a=(1-q^2)/(1+q^2)$. The conditional mean of $s_i$ is $a(s_{i-1}+s_{i+1})/2$, by considering equal and unequal neighbors. In the Walsh basis $\chi_A=\prod_{i\in A}s_i$ the column for $A$ of $\sum_{i\in S}(1-E_i)$ is
+\[
+ d_A\chi_A-\frac a2\sum_{i\in A\cap S}\sum_{j\sim i}\chi_{A\triangle\{i\}\triangle\{j\}},\qquad d_A=|A\cap S|.
+\]
+No move returns to $A$. The Gershgorin discs for the columns have center $d_A$ and radius at most $a d_A$. Eigenvalues are real by unitary equivalence to a positive operator, although the Walsh basis need not be orthonormal under $\pi$. A zero center is an isolated point disc and any other disc has left edge at least $1-a$. For the full $S$ the magnetization $X=\sum_i s_i$ is an eigenfunction of eigenvalue $1-a$, by summing the displayed formula on singletons. The full-ring rate $1-a$ is the zero-wave-number relaxation rate of Glauber \cite{ref9}, in units of one heat-bath update per site per unit time. The column bound extends the lower estimate to each term subset. Therefore the \textbf{minimum positive gap over all subsets} is exactly $g=1-a=2q^2/(1+q^2)$. Group normalization changes this scale by at most a geometry factor. In particular each fixed $q$ gives a uniformly gapped family.
+
+\textbf{From a tail to operator error.} For $k<n$ the sets $X>k$ and $X<-k$ have Hamming distance strictly larger than $k$, since one spin flip changes $X$ by at most two. Every $k$-local sum has zero matrix block between them. The corresponding rank-one block of $P$ has norm $\sqrt{\pi(X>k)\pi(X<-k)}=\pi(X>k)$ by spin-flip symmetry. Thus any lower bound for this single tail applies to $D_k(P)$.
+
+\textbf{Uniform finite-ring tail estimate.} The classical finite-size magnetization law and its dependence on boundary conditions have also been studied by Antal, Droz and R\'{a}cz \cite{ref10}. Write $F(h)=\mathbb E_\pi e^{hX}$. The transfer matrix with diagonal entries $e^{h},e^{-h}$ and off-diagonals $q$ has eigenvalues $\lambda_\pm(h)=\cosh h\pm\sqrt{\sinh^2h+q^2}>0$. Tracing its $n$th power gives $F(h)=(\lambda_+(h)^n+\lambda_-(h)^n)/Z$, where $Z=(1+q)^n+(1-q)^n$. Thus, for $f(h)=\log(\lambda_+(h)/(1+q))$,
+\[
+ \tfrac12 e^{nf(h)}\le F(h)\le2e^{nf(h)},\qquad f'(s)=\frac{\sinh s}{\sqrt{\sinh^2s+q^2}}.
+\]
+The all-plus configuration alone gives $\pi(X>k)\ge\frac12 e^{-nq}$. This is a positive absolute constant for $nq\le64$. For $k\ge n/16$ it is at least $\frac12\exp(-256 q k^2/n)$.
+
+In the remaining regime take $h=8qk/n+4\sqrt{q/n}\le q$. On $[0,h]$, $f'(s)\ge s/(3q)$, since $s\le\sinh s\le2s$. On $[0,2h]$, $f'(s)\le2s/q$ since $2h\le1$. Hence $f(h)\ge h^2/(6q)$ and $f(2h)\le4h^2/q$. The chosen $h$ satisfies $nh^2/(6q)-hk\ge16/6>\log 4$ by expansion. It follows that $F(h)\ge2e^{hk}$. Removing the part $X\le k$ from $F(h)$ and using Cauchy--Schwarz gives
+\[
+ \pi(X>k)\ge F(h)^2/(4F(2h))\ge\tfrac18\exp(-4nh^2/q),
+\]
+where $F(h)\ge1$ by symmetry. Finally $nh^2/q\le128 q k^2/n+32$. Combining the three regimes proves $D_k(P)\ge c_0\exp(-C_1 qk^2/n)$ with absolute constants, e.g. $c_0=e^{-128}/8, C_1=512$. Since $q\le\sqrt g\le\sqrt2\,q$, the upper and lower exponents agree in both gap and locality throughout $k<n$. For instance, taking $k=n-1$ and then $n$ large at each fixed $q$ rules out any uniform exponent coefficient whose ratio to $\sqrt g$ is unbounded as $g$ tends to zero.
+
+The obstruction also holds on an ordinary open chain. Delete the seam in the Ising weight, and use the corresponding free-end conditional expectations. The same tensor with boundary vectors gives the open amplitudes (choose the left row with both entries one and a right column $v$ satisfying $\langle t_s|v\rangle=1$ for both $s$). At an endpoint the conditional mean coefficient for its sole neighbor is $(1-q)/(1+q)\le a$, so the same column argument gives the all-subset gap at least $g$. The open partition function is $2(1+q)^{n-1}$, and the ring's unnormalized weight is at most the open weight pointwise. Their ratio of partition functions, ring over open, is at least $(1+q)/2$. Thus the open tail and its projector-distance witness retain at least half the ring lower bound. It remains to upper-bound the free-path gap in the regime used for sharpness.
+
+\textbf{Variational upper bound on the free path.} Denote the full path gap by $\lambda_n(q)$, and write $t=(1-q)/(1+q)$, so $a=2t/(1+t^2)$. The coordinates $s_1$ and $s_i s_{i+1}$ for $1\le i<n$ determine the spin configuration bijectively. Under the free weight the first is uniform and the bond signs are independent, each of mean $t$. Thus $\mathbb E s_i=0$ and $\mathbb E(s_i s_j)=t^{|i-j|}$. The magnetization $X=\sum_i s_i$ is orthogonal to constants, and its variance is
+\[
+V_n=\sum_{i,j=1}^n t^{|i-j|}=n+2\sum_{d=1}^{n-1}(n-d)t^d
+=n\frac{1+t}{1-t}-\frac{2t(1-t^n)}{(1-t)^2}.
+\]
+For $m_i=E_i s_i$, one has $(I-E_i)X=s_i-m_i$. Orthogonal projection gives $\langle X,(I-E_i)X\rangle_\pi=\mathbb E(s_i-m_i)^2=1-\mathbb E(s_i m_i)$, since $\mathbb E(s_i m_i)=\mathbb E m_i^2$. For an interior site $m_i=a(s_{i-1}+s_{i+1})/2$, hence $\mathbb E(s_i m_i)=at$. At an end $m_i=t s_j$ for the sole neighbor $j$, giving $\mathbb E(s_i m_i)=t^2$. The variational principle with physical vector $UX$ now yields
+\[
+\mathcal E(X,X)=(n-2)(1-at)+2(1-t^2),\qquad
+g\le\lambda_n(q)\le\mathcal E(X,X)/V_n .
+\]
+At fixed $q>0$, divide numerator and denominator by $n$. The quotient tends to $(1-at)(1-t)/(1+t)=1-a=g$. For a finite-length bound, take $n\ge2/q=2(1+t)/(1-t)$. The correction term in $V_n$ is at most $n(1+t)/(2(1-t))$, since $4t\le2(1+t)^2$. Also $1-t^2=(1+t^2)(1-at)\le2(1-at)$, so $\mathcal E(X,X)\le(n+2)(1-at)\le2n(1-at)$. Division gives $\lambda_n(q)\le4g$. Every subset has gap at least $g$ whenever it has positive spectrum, and the full path is one such subset. The same sandwich therefore bounds the minimum positive subset gap, and likewise the minimum positive induced-interval gap. At each fixed $q$ both infima over lengths equal $g$. Together with the free-path tail lower bound at $k=n-1$ and arbitrarily large $n$, this proves sharpness of the square-root gap power also for open boundaries.
+
+\section{Concentration and relation to prior work}
+
+\textbf{Hamming-weight consequence.} The conclusion concerns observables diagonal in a product basis $\{|x\rangle\}$ that are $1$-Lipschitz in Hamming distance, $|W(x)-W(y)|\le d_{\rm H}(x,y)$; the Hamming weight (number of outcomes different from a fixed reference value) is the basic example. We make no claim for general sums of non-commuting local observables. Let $W$ be such an observable measured in a normalized pure state with projector $P$. Let $m$ be a median, so both $\Pr(W\le m)$ and $\Pr(W\ge m)$ are at least $1/2$. The sets $W\le m$ and $W>m+k$ have Hamming distance greater than $k$, so between them every matrix element of a $k$-local sum vanishes. The norm of the corresponding block of $P$ is $\sqrt{\Pr(W\le m)\Pr(W>m+k)}$. Compressing $P-A$ to this block and taking the infimum over approximants proves
+\[
+\max\{\Pr(W>m+k),\,\Pr(W<m-k)\}\le 2D_k(P)^2.
+\]
+The lower tail uses the other median inequality. This is the separated-set argument of Anshu and Metger \cite[Lemma 2.10]{ref1}, adapted there from Kuwahara et al. \cite{ref16}. Their stated one-sided bound is $4\varepsilon^2$ for approximation error $\varepsilon$. Evaluating the rank-one block norm gives $2D_k(P)^2$ here. It gives a Gaussian tail at every displacement for Theorem 1, its physical and periodic forms, and the rank-one case of Theorem 3. For \S{}5 the one-sided bound is $2(24380)^2\exp[-2k^2/(5042n)]$.
+
+\textbf{What was already known for tails.} For a fixed homogeneous primitive tensor measured in a common one-site basis, the all-deviation Hamming-weight \textbf{tails alone are already implied} by the quantum Markov output bound of Girotti, Garrahan and Gu\c{t}\u{a} \cite[Theorem 5, Eq.~(15)]{ref11}. Their \S{}5.3 extends it to unravellings of the same channel that change with time, which covers site-dependent measurement bases; tensors that change from site to site, as allowed by (H), change the channel and are not covered there. Their Hoeffding inequality assumes an irreducible channel, permits an arbitrary initial state and centers the score at its stationary mean. We use its stationary initial state for comparison, then use primitivity to control normalization at the boundaries. In the unital gauge of \S{}4, a stationary output word has probability
+\[
+p_*(x)=\operatorname{tr}(\Lambda A_x A_x^\dagger).
+\]
+Indeed composing the instrument maps $X\mapsto A^s X A^{s\dagger}$ and evaluating at $I$ gives this law. A common change of measurement basis mixes the Kraus operators unitarily and leaves $T$ unchanged. Apply the cited Hoeffding bound to the bounded binary score minus its stationary mean $\mu$. Primitivity gives an inverse for $I-T$ on the stationary-mean-zero subspace, so the constant in that bound is finite. Applying it to both signs of the score, and absorbing its constant displacement and small-$t$ regime into the prefactor, gives $p_*(|W-n\mu|\ge t)\le C e^{-ct^2/n}$.
+
+For unit open boundary vectors $u,v$, each unnormalized probability $|u^\dagger A_x v|^2$ is at most $\operatorname{tr}(A_x A_x^\dagger)\le p_*(x)/\lambda_{\min}(\Lambda)$. Its normalization $u^\dagger T^n(vv^\dagger)u$ converges uniformly in the vectors to $v^\dagger\Lambda v\ge\lambda_{\min}(\Lambda)$ by \S{}4. On a ring, $|\operatorname{tr} A_x|^2\le D\operatorname{tr}(A_x A_x^\dagger)$, and its normalization $\sum_x|\operatorname{tr} A_x|^2=\operatorname{Tr}_{\rm map}(T^n)$ tends to one. The identity follows by writing the trace of $X\mapsto A_x X A_x^\dagger$ on matrix units. Both laws are therefore dominated by a fixed multiple of $p_*$ for all sufficiently large $n$. The finitely many smaller lengths satisfy a bound of the same form by increasing $C$, since $0\le W\le n$. For the resulting tail bound take $t_0=K\sqrt n$ with $Ce^{-cK^2}<1/2$. Every median lies within $t_0$ of $n\mu$. At displacements $k\ge2t_0$ use $k-t_0\ge k/2$, and at smaller $k$ increase the prefactor. This gives Gaussian median tails with constants uniform in the nonzero contractions. The operator estimate additionally controls off-diagonal matrix blocks and approximation in norm on arbitrary test vectors. A concentration estimate for one output law by itself supplies no such approximating operator.
+
+\textbf{Projectors, gaps and preparation.} Anshu and Metger \cite[\S{}1.2 and Lemma 3.3]{ref1} give the projector estimate for each fixed sublinear power range and ask about arbitrary $k$. Their input from Anshu, Arad and Gosset \cite[Theorems 3.3 and 3.5 of the full preprint]{ref6} is a multivariate approximation of the common kernel of a frustration-free system, with degree and error estimates under gap and merge hypotheses. Polynomial degree bounds physical support when the factors have bounded range. Section 3 controls total support directly across an ordered product of interval projectors, including $k$ proportional to $n$. Nachtergaele's martingale method \cite{ref3} and the boundary factorization criterion of Kastoryano, Lucia and P\'{e}rez-Garc\'{\i}a for PEPS \cite{ref4} precede the use of overlap control to obtain a parent gap. Anshu, Arad and Vidick \cite{ref7} established the inverse-square-root coarse-graining scale for gap amplification. Gosset and Huang \cite{ref24} proved that ground states of frustration-free Hamiltonians with gap $\epsilon$ have correlation length $O(1/\sqrt\epsilon)$ and that this is tight; this is the direct predecessor of the factor $\sqrt\gamma$ in Theorem 3 and of the matching lower bound in Theorem 4. Section 6 uses that scale on all intervals and counts the sites in the final approximation.
+
+Kuwahara, Arad, Amico and Vedral derive concentration for additive observables from local reversibility of gapped ground states \cite{ref16}. Anshu proves energy concentration bounds for states of finite correlation length and for product states \cite{ref17}. Kuwahara and Saito obtain Gaussian concentration for local-observable sums in a high-temperature Gibbs regime \cite{ref12} and relate correlation clustering to eigenstate thermalization and ensemble equivalence \cite{ref13}. Brand\~{a}o and Cramer establish local equivalence of canonical and microcanonical ensembles at finite correlation length, using a quantum Berry--Esseen estimate \cite{ref14}. These results concern probabilities or reduced states. Baruah, Styliaris, Cirac and Trivedi \cite{ref15} use blocking toward isometric tensors for local dissipative preparation of injective MPS in logarithmic time at fixed accuracy. Their target is preparation by a channel. The estimate here counts sites per summand of a Hermitian approximation to the global projector. The results concern finite chains with the uniform hypotheses stated above. The new contributions are points (i)--(iii) of \S{}1.
+
+\section*{AI-use statement}
+
+AI assistants contributed to the derivations, proof criticism, manuscript drafting, reference checking and preparation of the certificate code.
+
+\begin{thebibliography}{99}
+
+\bibitem{ref1} Anurag Anshu and Tony Metger. Concentration bounds for quantum states and limitations on the QAOA from polynomial approximations. Quantum 7, 999 (2023). \href{https://doi.org/10.22331/q-2023-05-11-999}{DOI 10.22331/q-2023-05-11-999}.
+
+\bibitem{ref2} Minghua Lin and Gord Sinnamon. The generalized Wielandt inequality in inner product spaces. Eurasian Mathematical Journal 3, 72--85 (2012). \href{https://arxiv.org/abs/1201.6294}{arXiv:1201.6294}.
+
+\bibitem{ref3} Bruno Nachtergaele. The spectral gap for some spin chains with discrete symmetry breaking. Communications in Mathematical Physics 175, 565--606 (1996). \href{https://doi.org/10.1007/BF02099509}{DOI 10.1007/BF02099509}.
+
+\bibitem{ref4} Michael J. Kastoryano, Angelo Lucia and David P\'{e}rez-Garc\'{\i}a. Locality at the boundary implies gap in the bulk for 2D PEPS. Communications in Mathematical Physics 366, 895--926 (2019). \href{https://doi.org/10.1007/s00220-019-03404-9}{DOI 10.1007/s00220-019-03404-9}.
+
+\bibitem{ref5} David E. Evans and Raphael H\o{}egh-Krohn. Spectral properties of positive maps on C*-algebras. Journal of the London Mathematical Society (2) 17, 345--355 (1978). \href{https://doi.org/10.1112/jlms/s2-17.2.345}{DOI 10.1112/jlms/s2-17.2.345}.
+
+\bibitem{ref6} Anurag Anshu, Itai Arad and David Gosset. An area law for 2D frustration-free spin systems. Proceedings of the 54th Annual ACM SIGACT Symposium on Theory of Computing, 12--18 (2022). Full version arXiv:2103.02492. \href{https://doi.org/10.1145/3519935.3519962}{DOI 10.1145/3519935.3519962}.
+
+\bibitem{ref7} Anurag Anshu, Itai Arad and Thomas Vidick. Simple proof of the detectability lemma and spectral gap amplification. Physical Review B 93, 205142 (2016). \href{https://doi.org/10.1103/PhysRevB.93.205142}{DOI 10.1103/PhysRevB.93.205142}.
+
+\bibitem{ref8} Dominik S. Wild, Dries Sels, Hannes Pichler, Cristian Zanoci and Mikhail D. Lukin. Quantum sampling algorithms, phase transitions, and computational complexity. Physical Review A 104, 032602 (2021). \href{https://doi.org/10.1103/PhysRevA.104.032602}{DOI 10.1103/PhysRevA.104.032602}.
+
+\bibitem{ref9} Roy J. Glauber. Time-dependent statistics of the Ising model. Journal of Mathematical Physics 4, 294--307 (1963). \href{https://doi.org/10.1063/1.1703954}{DOI 10.1063/1.1703954}.
+
+\bibitem{ref10} T. Antal, M. Droz and Z. R\'{a}cz. Probability distribution of magnetization in the one-dimensional Ising model: effects of boundary conditions. Journal of Physics A: Mathematical and General 37, 1465--1478 (2004). \href{https://doi.org/10.1088/0305-4470/37/5/001}{DOI 10.1088/0305-4470/37/5/001}.
+
+\bibitem{ref11} Federico Girotti, Juan P. Garrahan and M\u{a}d\u{a}lin Gu\c{t}\u{a}. Concentration inequalities for output statistics of quantum Markov processes. Annales Henri Poincar\'{e} 24, 2799--2832 (2023). \href{https://doi.org/10.1007/s00023-023-01286-1}{DOI 10.1007/s00023-023-01286-1}. Theorem, equation and section numbers refer to \href{https://arxiv.org/abs/2206.14223v2}{arXiv:2206.14223v2}.
+
+\bibitem{ref12} Tomotaka Kuwahara and Keiji Saito. Gaussian concentration bound and ensemble equivalence in generic quantum many-body systems including long-range interactions. Annals of Physics 421, 168278 (2020). \href{https://doi.org/10.1016/j.aop.2020.168278}{DOI 10.1016/j.aop.2020.168278}.
+
+\bibitem{ref13} Tomotaka Kuwahara and Keiji Saito. Eigenstate thermalization from the clustering property of correlation. Physical Review Letters 124, 200604 (2020). \href{https://doi.org/10.1103/PhysRevLett.124.200604}{DOI 10.1103/PhysRevLett.124.200604}.
+
+\bibitem{ref14} Fernando G. S. L. Brand\~{a}o and Marcus Cramer. Equivalence of statistical mechanical ensembles for non-critical quantum systems. arXiv preprint (2015). \href{https://arxiv.org/abs/1502.03263}{arXiv:1502.03263}.
+
+\bibitem{ref15} Drishti Baruah, Georgios Styliaris, J. Ignacio Cirac and Rahul Trivedi. Dissipative preparation of injective tensor network states. arXiv preprint (2026). \href{https://arxiv.org/abs/2605.25089}{arXiv:2605.25089}.
+
+\bibitem{ref16} Tomotaka Kuwahara, Itai Arad, Luigi Amico and Vlatko Vedral. Local reversibility and entanglement structure of many-body ground states. Quantum Science and Technology 2, 015005 (2017). \href{https://doi.org/10.1088/2058-9565/aa523d}{DOI 10.1088/2058-9565/aa523d}.
+
+\bibitem{ref17} Anurag Anshu. Concentration bounds for quantum states with finite correlation length on quantum spin lattice systems. New Journal of Physics 18, 083011 (2016). \href{https://doi.org/10.1088/1367-2630/18/8/083011}{DOI 10.1088/1367-2630/18/8/083011}.
+
+\bibitem{ref18} M. Fannes, B. Nachtergaele and R. F. Werner. Finitely correlated states on quantum spin chains. Communications in Mathematical Physics 144, 443--490 (1992). \href{https://doi.org/10.1007/BF02099178}{DOI 10.1007/BF02099178}.
+
+\bibitem{ref19} D. P\'{e}rez-Garc\'{\i}a, F. Verstraete, M. M. Wolf and J. I. Cirac. Matrix product state representations. Quantum Information and Computation 7, 401--430 (2007). \href{https://doi.org/10.26421/QIC7.5-6-1}{DOI 10.26421/QIC7.5-6-1}.
+
+\bibitem{ref20} M. Sanz, D. P\'{e}rez-Garc\'{\i}a, M. M. Wolf and J. I. Cirac. A quantum version of Wielandt's inequality. IEEE Transactions on Information Theory 56, 4668--4673 (2010). \href{https://doi.org/10.1109/TIT.2010.2054552}{DOI 10.1109/TIT.2010.2054552}.
+
+\bibitem{ref21} D. S. Rokhsar and S. A. Kivelson. Superconductivity and the quantum hard-core dimer gas. Physical Review Letters 61, 2376--2379 (1988). \href{https://doi.org/10.1103/PhysRevLett.61.2376}{DOI 10.1103/PhysRevLett.61.2376}.
+
+\bibitem{ref22} C. Castelnovo, C. Chamon, C. Mudry and P. Pujol. From quantum mechanics to classical statistical physics: generalized Rokhsar--Kivelson Hamiltonians and the ``Stochastic Matrix Form'' decomposition. Annals of Physics 318, 316--344 (2005). \href{https://doi.org/10.1016/j.aop.2005.01.006}{DOI 10.1016/j.aop.2005.01.006}.
+
+\bibitem{ref23} F. Verstraete, M. M. Wolf, D. P\'{e}rez-Garc\'{\i}a and J. I. Cirac. Criticality, the area law, and the computational power of projected entangled pair states. Physical Review Letters 96, 220601 (2006). \href{https://doi.org/10.1103/PhysRevLett.96.220601}{DOI 10.1103/PhysRevLett.96.220601}.
+
+\bibitem{ref24} David Gosset and Yichen Huang. Correlation length versus gap in frustration-free systems. Physical Review Letters 116, 097202 (2016). \href{https://doi.org/10.1103/PhysRevLett.116.097202}{DOI 10.1103/PhysRevLett.116.097202}, \href{https://arxiv.org/abs/1509.06360}{arXiv:1509.06360}.
+\bibitem{ref25} Dorit Aharonov, Itai Arad, Zeph Landau and Umesh Vazirani. The detectability lemma and quantum gap amplification. Proceedings of the 41st ACM Symposium on Theory of Computing (STOC 2009), 417--426. arXiv:0811.3412.
+
+\end{thebibliography}
+\end{document}
