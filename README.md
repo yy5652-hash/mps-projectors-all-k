@@ -2,6 +2,8 @@
 
 **Yi Yu**, New York University
 
+Zenodo: [doi:10.5281/zenodo.24657999](https://doi.org/10.5281/zenodo.24657999) (version 1.0; all versions: [doi:10.5281/zenodo.24657998](https://doi.org/10.5281/zenodo.24657998))
+
 Let P be the normalized rank-one projector of a matrix product state (MPS) on n sites, and let D_k(P) be the operator-norm distance from P to the Hermitian sums of operators that each act on at most k sites.
 
 1. **All support sizes.** Under a uniform block condition (H), which allows site-dependent tensors and singular end maps, D_k(P) <= C exp(-c k^2/n) for every 1 <= k <= n. This holds for every fixed primitive (normal) tensor, with constants uniform over nonzero open-boundary contractions, and on rings. It answers the question of Anshu and Metger, whose Lemma 3.3 covers k <= c(alpha) n^(1-alpha).
